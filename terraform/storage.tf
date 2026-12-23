@@ -14,9 +14,26 @@ resource "yandex_storage_bucket" "notes" {
     config_read = false
   }
 
+  lifecycle {
+    ignore_changes = [policy]
+  }
+}
+
+variable "deployer_id" {
+  type = string
+}
+
+resource "yandex_storage_bucket_policy" "notes" {
+  bucket = yandex_storage_bucket.notes.bucket
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
+      {
+        Effect    = "Allow"
+        Principal = { CanonicalUser = var.deployer_id }
+        Action    = "s3:*"
+        Resource  = local.bucket_arn
+      },
       {
         Effect    = "Allow"
         Principal = { CanonicalUser = yandex_iam_service_account.web.id }
