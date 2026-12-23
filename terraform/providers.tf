@@ -4,6 +4,10 @@ terraform {
       source  = "yandex-cloud/yandex"
       version = "0.268.0"
     }
+    archive = {
+      source  = "hashicorp/archive"
+      version = "~> 2.8"
+    }
   }
 }
 
