@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор конспектов лекций</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f6fa;
+      color: #202338;
+      font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 64px auto;
+      padding: 0 24px;
+    }
+
+    h1 {
+      font-size: 34px;
+      letter-spacing: -1px;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 0 0 24px;
+    }
+
+    .description {
+      color: #666b80;
+      line-height: 1.6;
+      margin: 0 0 32px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e5e7ef;
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #d6d9e3;
+      border-radius: 10px;
+      font: inherit;
+      margin-bottom: 22px;
+      background: #fafbfc;
+    }
+
+    input:focus {
+      outline: 2px solid #7361df;
+      outline-offset: 1px;
+    }
+
+    button {
+      background: #6048ce;
+      color: white;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #4b35b4;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+    }
+
+    a {
+      color: #6048ce;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .empty {
+      color: #74798c;
+      text-align: center;
+      padding: 32px 0;
+      border-top: 1px solid #eceef4;
+    }
+
+    .task {
+      border-top: 1px solid #eceef4;
+      padding: 20px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .task h3 {
+      margin: 0 0 12px;
+    }
+
+    .task p {
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .queued {
+      color: #52586b;
+      background: #edf0f5;
+    }
+
+    .processing {
+      color: #2459a6;
+      background: #e7f0ff;
+    }
+
+    .completed {
+      color: #14663d;
+      background: #def5e8;
+    }
+
+    .error {
+      color: #ad3030;
+      background: #fee8e8;
+    }
+
+    .error-message {
+      color: #ad3030;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        margin: 32px auto;
+        padding: 0 16px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Генератор конспектов лекций</h1>
+      <p class="description">
+        Добавьте ссылку на видеозапись лекции с Яндекс Диска
+        и получите готовый конспект в формате PDF.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>Новый конспект</h2>
+
+      <form method="post" action="/jobs">
+        <label for="title">Название лекции</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          placeholder="Например, Введение в облачные технологии"
+          required
+        >
+
+        <label for="video_url">Ссылка на видео</label>
+        <input
+          type="text"
+          id="video_url"
+          name="video_url"
+          placeholder="https://disk.yandex.ru/i/..."
+          required
+        >
+
+        <button type="submit">Создать конспект</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Список задач</h2>
+        <a href="/jobs">Обновить</a>
+      </div>
+
+      <div id="jobs">
+        <!-- JOBS -->
+        <div class="empty">
+          Здесь появятся задачи на создание конспектов
+        </div>
+        <!-- END_JOBS -->
+      </div>
+    </section>
+  </main>
+</body>
+</html>
