@@ -1,0 +1,75 @@
+openapi: 3.0.0
+info:
+  title: Lecture Notes
+  version: '1.0.0'
+
+x-yc-apigateway:
+  service_account_id: '${service_account_id}'
+
+paths:
+  /:
+    get:
+      operationId: home
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: '${function_id}'
+        payload_format_version: '1.0'
+      responses:
+        '200':
+          description: Главная страница
+
+  /jobs:
+    get:
+      operationId: listJobs
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: '${function_id}'
+        payload_format_version: '1.0'
+      responses:
+        '200':
+          description: Список задач
+
+    post:
+      operationId: createJob
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [title, video_url]
+              properties:
+                title:
+                  type: string
+                video_url:
+                  type: string
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: '${function_id}'
+        payload_format_version: '1.0'
+      responses:
+        '303':
+          description: Переход к списку задач
+        '400':
+          description: Не заполнены обязательные поля
+
+  /download/{id}:
+    get:
+      operationId: downloadPdf
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: '${function_id}'
+        payload_format_version: '1.0'
+      responses:
+        '302':
+          description: Переход по временной ссылке на PDF
+        '404':
+          description: Задача не найдена
+        '409':
+          description: Конспект пока недоступен
