@@ -1,5 +1,7 @@
 import os
 from functools import lru_cache
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
 
 import ydb
 import ydb.iam
@@ -80,7 +82,11 @@ def process(job_id):
         except VideoError as exc:
             error = str(exc)
         except Exception as exc:
-            print("Ошибка этапа", job["stage"], type(exc).__name__, flush=True)
+            detail = type(exc).__name__
+            if isinstance(exc, HTTPError):
+                host = urlsplit(exc.geturl()).hostname
+                detail = f"HTTP {exc.code} host={host}"
+            print("Ошибка этапа", job["stage"], detail, "job=", job_id, flush=True)
             if job["attempts"] < 3:
                 save(job, {}, retry=True)
                 return
