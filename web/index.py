@@ -71,7 +71,7 @@ def handler(event, context):
         body = event.get("body") or ""
         if event.get("isBase64Encoded"):
             body = base64.b64decode(body).decode("utf-8")
-        code, headers, text = submit(body, save_job, enqueue)
+        code, headers, text = submit(body, save_job, enqueue, list_jobs)
         return response(code, text, headers)
 
     if method == "GET" and path.startswith("/download/"):

@@ -14,13 +14,14 @@ STATUSES = {
 }
 
 
-def submit(body, save_job, enqueue):
+def submit(body, save_job, enqueue, list_jobs):
     fields = parse_qs(body, keep_blank_values=True)
     title = fields.get("title", [""])[0].strip()
     url = fields.get("video_url", [""])[0].strip()
 
     if not title or not url:
-        return 400, {}, "Заполните название лекции и ссылку на видео."
+        page = render_page(list_jobs(), {"title": title, "video_url": url})
+        return 400, {"Content-Type": "text/html; charset=utf-8"}, page
 
     now = datetime.now(timezone.utc)
     job = {
@@ -63,11 +64,19 @@ def render_job(job):
     """
 
 
-def render_page(jobs):
+def render_page(jobs, form_values=None):
+    page = PAGE
+    if form_values is not None:
+        for name in ("title", "video_url"):
+            value = form_values[name]
+            marker = f'name="{name}"'
+            attrs = f'value="{escape(value)}"' if value else 'aria-invalid="true"'
+            page = page.replace(marker, f"{marker} {attrs}", 1)
+
     ordered = sorted(jobs, key=lambda job: job["created_at"], reverse=True)
     if not ordered:
-        return PAGE
+        return page
 
-    before, rest = PAGE.split("<!-- JOBS -->", 1)
+    before, rest = page.split("<!-- JOBS -->", 1)
     after = rest.split("<!-- END_JOBS -->", 1)[1]
     return before + "".join(render_job(job) for job in ordered) + after
